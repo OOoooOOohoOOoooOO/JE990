@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>토익 990 피드 (with 리트 멘탈 케어)</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #16181c;
+      --surface-hover: #1d1f23;
+      --border: #2f3336;
+      --text: #e7e9ea;
+      --text-muted: #71767b;
+      --accent: #1d9bf0;
+      --accent-soft: rgba(29, 155, 240, 0.15);
+      --green: #00ba7c;
+      --green-soft: rgba(0, 186, 124, 0.18);
+      --red: #f4212e;
+      --red-soft: rgba(244, 33, 46, 0.18);
+      --gold: #ffd400;
+      --gold-soft: rgba(255, 212, 0, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 600px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 8px;
+    }
+
+    .header-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-badge {
+      font-size: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--surface-hover); }
+
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 1;
+      min-width: 72px;
+      text-align: center;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .tab:hover { background: var(--surface-hover); color: var(--text); }
+    .tab.active { color: var(--text); font-weight: 800; }
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Post Card */
+    .post {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .post-body { flex: 1; min-width: 0; }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .author-name { font-weight: 700; color: var(--text); }
+    .author-handle, .post-time { color: var(--text-muted); font-size: 13px; }
+
+    .post-text {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 10px;
+      word-break: keep-all;
+      white-space: pre-wrap;
+    }
+    .highlight-word {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Embedded Quote Card (Vocab) */
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .quote-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .quote-bot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .bot-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .word-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .word-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.2px;
+    }
+    .word-pos {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .word-meaning {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .word-example {
+      font-size: 13.5px;
+      color: #cfd3d6;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .word-example-ko {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .audio-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .audio-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* Mental Care Quote Card */
+    .mental-card {
+      background: linear-gradient(145deg, #1b1d21, #121316);
+      border: 1px solid #3c3a2a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .mental-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .mental-en {
+      font-size: 15px;
+      font-style: italic;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    .mental-ko {
+      font-size: 13.5px;
+      color: #d6d9dc;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .mental-author {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Part 5 Quiz Poll */
+    .quiz-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .quiz-opt {
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s;
+      z-index: 1;
+    }
+    .quiz-opt:hover:not(:disabled) { background: var(--accent-soft); }
+    .quiz-opt:disabled { cursor: default; border-color: var(--border); color: var(--text); }
+    .quiz-opt .bar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: rgba(113, 118, 123, 0.28);
+      width: 0;
+      transition: width 0.5s ease;
+      z-index: -1;
+    }
+    .quiz-opt.correct { border-color: var(--green) !important; color: #fff !important; }
+    .quiz-opt.correct .bar { background: var(--green-soft); }
+    .quiz-opt.wrong { border-color: var(--red) !important; color: #fff !important; }
+    .quiz-opt.wrong .bar { background: var(--red-soft); }
+    .quiz-pct { font-size: 12.5px; font-weight: 700; display: none; }
+    .quiz-opt.revealed .quiz-pct { display: inline; }
+
+    .quiz-exp {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: #d6d9dc;
+      word-break: keep-all;
+    }
+    .quiz-exp.show { display: block; }
+
+    /* Action Bar */
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      max-width: 340px;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .action-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .action-btn:hover { background: var(--surface-hover); color: var(--accent); }
+    .action-btn.liked { color: #f91880; }
+    .action-btn.bookmarked { color: var(--accent); }
+
+    /* FAB & Bottom Nav */
+    .fab {
+      position: fixed;
+      bottom: 72px;
+      right: max(16px, calc(50% - 284px));
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 26px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(29, 155, 240, 0.4);
+      cursor: pointer;
+      z-index: 60;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 600px;
+      height: 56px;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .nav-btn.active { color: var(--text); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(91, 112, 131, 0.4);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-textarea { min-height: 60px; resize: vertical; }
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="header-top">
+        <div class="header-title">
+          토익 990 피드 <span class="header-badge">LEET 멘탈</span>
+        </div>
+        <button class="icon-btn" onclick="openBackupModal()" title="백업 및 설정">⚙️</button>
+      </div>
+      <nav class="tabs">
+        <div class="tab active" data-tab="all" onclick="switchTab('all')">전체 피드</div>
+        <div class="tab" data-tab="vocab" onclick="switchTab('vocab')">단어</div>
+        <div class="tab" data-tab="quiz" onclick="switchTab('quiz')">파트5 퀴즈</div>
+        <div class="tab" data-tab="mental" onclick="switchTab('mental')">멘탈</div>
+        <div class="tab" data-tab="bookmark" onclick="switchTab('bookmark')">북마크</div>
+      </nav>
+    </header>
+
+    <main id="feed"></main>
+
+    <button class="fab" onclick="openAddModal()" title="단어 추가">+</button>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('all')" title="홈">🏠</button>
+      <button class="nav-btn" onclick="switchTab('quiz')" title="퀴즈">📝</button>
+      <button class="nav-btn" onclick="switchTab('mental')" title="멘탈">🔥</button>
+      <button class="nav-btn" onclick="switchTab('bookmark')" title="북마크">🔖</button>
+      <button class="nav-btn" onclick="openAddModal()" title="추가">➕</button>
+    </nav>
+  </div>
+
+  <!-- Add Word Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">새 단어 피드 추가</div>
+        <button class="icon-btn" onclick="closeAddModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">영단어 *</label>
+        <input class="form-input" id="inWord" placeholder="예: mitigate" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">품사</label>
+        <input class="form-input" id="inPos" placeholder="예: 동사" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">뜻 *</label>
+        <input class="form-input" id="inMeaning" placeholder="예: 완화하다, 경감시키다" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">트윗 멘트 (선택)</label>
+        <textarea class="form-textarea" id="inTweet" placeholder="예: 리트 추리논증 풀다가 멘탈 나갔을 때 당 보충으로 스트레스 mitigate 중..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">예문 (영어)</label>
+        <input class="form-input" id="inExEn" placeholder="Steps were taken to mitigate the risk." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">예문 해석 (한국어)</label>
+        <input class="form-input" id="inExKo" placeholder="위험을 완화하기 위한 조치가 취해졌다." />
+      </div>
+      <button class="btn-primary" onclick="addWord()">피드 맨 위에 올리기</button>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">데이터 백업 및 관리</div>
+        <button class="icon-btn" onclick="closeBackupModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+        추가한 단어, 좋아요, 북마크, 퀴즈 풀이 기록이 브라우저에 자동 저장돼. 기기 바꿀 때 JSON으로 내보내거나 불러와.
+      </p>
+      <button class="btn-primary" onclick="exportData()">JSON 백업 다운로드</button>
+      <button class="btn-secondary" onclick="document.getElementById('importFile').click()">JSON 백업 불러오기</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+      <button class="btn-secondary" style="color:var(--red); border-color:rgba(244,33,46,0.4);" onclick="resetAllData()">초기화</button>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_POSTS = [
+      // 4 Vocab
+      {
+        id: "v1", type: "vocab", avatar: "🚇", name: "출근길 지옥철 탑승객", handle: "@subway_hell", time: "5분",
+        tweet: "기출 문제지 3시간째 분석 중인데 오답률 실화냐… 멘탈 <span class='highlight-word'>corroborate</span> 할 근거가 필요함.",
+        word: "corroborate", pos: "동사", meaning: "입증하다, 확증하다",
+        exEn: "The new audit findings corroborate the initial financial report.",
+        exKo: "새로운 감사 결과는 초기 재무 보고서를 입증한다.",
+        likes: 128
+      },
+      {
+        id: "v2", type: "vocab", avatar: "☕", name: "아아 수혈러", handle: "@iced_americano", time: "14분",
+        tweet: "모의고사 해설지 읽는데 문장이 너무 <span class='highlight-word'>convoluted</span> 해서 뇌정지 옴ㅋㅋ 이게 한국어 맞아?",
+        word: "convoluted", pos: "형용사", meaning: "복잡한, 난해한",
+        exEn: "The policy guidelines were too convoluted for new hires to follow easily.",
+        exKo: "그 정책 지침은 신입사원들이 쉽게 따르기에는 너무 복잡했다.",
+        likes: 204
+      },
+      {
+        id: "v3", type: "vocab", avatar: "📚", name: "독서실 지박령", handle: "@study_ghost", time: "27분",
+        tweet: "오늘 목표량 다 못 채우고 자려니까 양심이 찔려서 잠깐 <span class='highlight-word'>postpone</span> 할까 고민 중.",
+        word: "supersede", pos: "동사", meaning: "대체하다, 대신하다",
+        exEn: "The revised contract will supersede all previous agreements.",
+        exKo: "개정된 계약서는 이전의 모든 합의를 대체할 것이다.",
+        likes: 95
+      },
+      {
+        id: "v4", type: "vocab", avatar: "🏋️", name: "철봉 3일차", handle: "@pullup_day3", time: "41분",
+        tweet: "공부하다 스트레스 받아서 산책 나갔더니 잡생각이 좀 <span class='highlight-word'>alleviate</span> 됨. 역시 몸을 움직여야 해.",
+        word: "alleviate", pos: "동사", meaning: "완화하다, 덜어주다",
+        exEn: "Temporary staffing was hired to alleviate the heavy workload.",
+        exKo: "과중한 업무량을 덜어주기 위해 임시 직원이 고용되었다.",
+        likes: 173
+      },
+      // 1 Part 5 Quiz
+      {
+        id: "q1", type: "quiz", avatar: "⚡", name: "토익 파트5 기출봇", handle: "@part5_master", time: "1시간",
+        question: "The board will not approve the merger _______ all regulatory requirements have been strictly satisfied.",
+        options: ["(A) despite", "(B) unless", "(C) regarding", "(D) besides"],
+        answer: 1,
+        votes: [8, 76, 10, 6],
+        explanation: "빈칸 뒤에 주어+동사(절)가 오므로 접속사가 필요해. (A),(C),(D)는 모두 전치사. 문맥상 '모든 규제 요건이 충족되지 않는 한 승인하지 않는다'가 자연스러우므로 접속사 (B) unless가 정답."
+      },
+      // Mental Care 1
+      {
+        id: "m1", type: "mental", avatar: "🏛️", name: "스토아 멘탈봇", handle: "@seneca_daily", time: "1시간",
+        tweet: "리트 준비하다 보면 '혹시 안 되면 어쩌지' 싶을 때 있지. 오늘 하루치 공부만 확실히 챙기자. 나머지는 아직 안 온 미래야.",
+        quoteEn: "We suffer more often in imagination than in reality.",
+        quoteKo: "우리는 현실보다 상상 속에서 더 자주 고통받는다.",
+        author: "Seneca (세네카)"
+      },
+      // 4 Vocab
+      {
+        id: "v5", type: "vocab", avatar: "🫠", name: "월요병 말기", handle: "@monday_sick", time: "2시간",
+        tweet: "주변에서 다들 합격 인증 올릴 때 나만 <span class='highlight-word'>stagnant</span> 한 것 같아서 괜히 조급해지는 밤.",
+        word: "ubiquitous", pos: "형용사", meaning: "어디에나 있는, 아주 흔한",
+        exEn: "Smartphones have become ubiquitous in modern workplaces.",
+        exKo: "스마트폰은 현대 직장에서 어디에나 흔한 존재가 되었다.",
+        likes: 142
+      },
+      {
+        id: "v6", type: "vocab", avatar: "🧾", name: "영수증 수집가", handle: "@tax_receipt", time: "2시간",
+        tweet: "복습 밀린 거 보니까 그냥 눈 감고 <span class='highlight-word'>expedite</span> 버튼 누르고 싶음.",
+        word: "expedite", pos: "동사", meaning: "신속히 처리하다, 촉진하다",
+        exEn: "Submitting complete documents will expedite the approval process.",
+        exKo: "완비된 서류를 제출하면 승인 절차가 신속해질 것이다.",
+        likes: 88
+      },
+      {
+        id: "v7", type: "vocab", avatar: "🌙", name: "새벽 2시 수험생", handle: "@night_owl", time: "3시간",
+        tweet: "기출 지문 하나하나 뜯어보니까 출제자 의도가 슬슬 <span class='highlight-word'>tangible</span> 하게 잡히기 시작한다.",
+        word: "tangible", pos: "형용사", meaning: "실질적인, 명백한, 만질 수 있는",
+        exEn: "The training program produced tangible improvements in accuracy.",
+        exKo: "그 교육 프로그램은 정확도 면에서 실질적인 향상을 이끌어냈다.",
+        likes: 164
+      },
+      {
+        id: "v8", type: "vocab", avatar: "🎯", name: "오답노트 장인", handle: "@wrong_note", time: "4시간",
+        tweet: "애매하게 아는 선지는 실전에서 무조건 함정에 걸림. 오늘도 <span class='highlight-word'>scrutinize</span> 해서 완전히 내 거로 만들기.",
+        word: "scrutinize", pos: "동사", meaning: "면밀히 조사하다, 꼼꼼히 살피다",
+        exEn: "Legal counsel will scrutinize every clause before signing.",
+        exKo: "법률 자문단은 서명하기 전에 모든 조항을 면밀히 검토할 것이다.",
+        likes: 119
+      },
+      // 1 Part 5 Quiz
+      {
+        id: "q2", type: "quiz", avatar: "⚡", name: "토익 파트5 기출봇", handle: "@part5_master", time: "4시간",
+        question: "Ms. Kim requested that the revised budget proposal _______ submitted by Friday afternoon.",
+        options: ["(A) is", "(B) was", "(C) be", "(D) been"],
+        answer: 2,
+        votes: [14, 9, 71, 6],
+        explanation: "요구·제안·권고 동사(request, suggest, recommend 등) 뒤의 that절에는 당위의 의미일 때 동사원형을 써. 따라서 수동태 (C) (should) be submitted가 정답."
+      },
+      // Mental Care 2
+      {
+        id: "m2", type: "mental", avatar: "🦉", name: "고대 철학 멘탈봇", handle: "@marcus_mind", time: "5시간",
+        tweet: "언어이해가 안 읽히고 추리논증이 안 풀릴 때일수록 흔들리지 않는 연습을 한다고 생각해. 그게 진짜 실력이야.",
+        quoteEn: "You have power over your mind — not outside events. Realize this, and you will find strength.",
+        quoteKo: "너에게는 외부 사건이 아니라 네 마음을 다스릴 힘이 있다. 이것을 깨달으면 힘을 얻게 될 것이다.",
+        author: "Marcus Aurelius (마르쿠스 아우렐리우스)"
+      },
+      // 4 Vocab
+      {
+        id: "v9", type: "vocab", avatar: "📈", name: "차트 보는 고양이", handle: "@chart_cat", time: "6시간",
+        tweet: "점수가 우상향하기 전에 횡보 구간이 제일 지겹지. 그래도 멘탈 안 깨지고 버티면 결국 <span class='highlight-word'>feasible</span> 해짐.",
+        word: "feasible", pos: "형용사", meaning: "실현 가능한, 타당한",
+        exEn: "The engineering team confirmed that the schedule is feasible.",
+        exKo: "엔지니어링 팀은 그 일정이 실현 가능하다고 확인했다.",
+        likes: 211
+      },
+      {
+        id: "v10", type: "vocab", avatar: "🎧", name: "재즈 듣는 직장인", handle: "@jazz_unwind", time: "7시간",
+        tweet: "오늘 공부 끝내고 재즈 틀어놓으니까 하루 종일 팽팽하던 긴장이 좀 <span class='highlight-word'>subside</span> 되는 느낌.",
+        word: "contingent", pos: "형용사", meaning: "~에 달려 있는, 조건부의",
+        exEn: "Final approval is contingent upon passing the safety inspection.",
+        exKo: "최종 승인은 안전 점검 통과 여부에 달려 있다.",
+        likes: 92
+      },
+      {
+        id: "v11", type: "vocab", avatar: "🍵", name: "따뜻한 차 러버", handle: "@warm_tea", time: "8시간",
+        tweet: "수험생활은 단거리 질주 아니라 마라톤임. 무리해서 달리다 방전되지 말고 페이스 <span class='highlight-word'>calibrating</span> 하기.",
+        word: "prudent", pos: "형용사", meaning: "신중한, 현명한",
+        exEn: "It would be prudent to review the terms carefully before agreeing.",
+        exKo: "동의하기 전에 조건을 신중하게 검토하는 것이 현명할 것이다.",
+        likes: 155
+      },
+      {
+        id: "v12", type: "vocab", avatar: "📝", name: "만점 지향러", handle: "@target_990", time: "9시간",
+        tweet: "지금은 막막해 보여도 매일 쌓아 올린 문장들이 결국 시험장에서 나를 지켜줄 <span class='highlight-word'>pivotal</span> 한 무기가 된다.",
+        word: "pivotal", pos: "형용사", meaning: "중추적인, 매우 중요한",
+        exEn: "Data analysis played a pivotal role in the court decision.",
+        exKo: "데이터 분석은 법원 판결에서 결정적인 역할을 했다.",
+        likes: 247
+      },
+      // 1 Part 5 Quiz
+      {
+        id: "q3", type: "quiz", avatar: "⚡", name: "토익 파트5 기출봇", handle: "@part5_master", time: "10시간",
+        question: "Had the team _______ the error earlier, the product launch would not have been delayed.",
+        options: ["(A) detect", "(B) detected", "(C) detecting", "(D) detection"],
+        answer: 1,
+        votes: [7, 82, 6, 5],
+        explanation: "가정법 과거완료(If the team had detected ~)에서 If가 생략되면서 Had가 문두로 도치된 구문이야. 따라서 과거분사 (B) detected가 정답."
+      },
+      // Mental Care 3
+      {
+        id: "m3", type: "mental", avatar: "🌿", name: "동양 고전 멘탈봇", handle: "@laozi_flow", time: "11시간",
+        tweet: "오늘 외운 단어 몇 개, 오늘 푼 지문 몇 개. 별거 아닌 것 같아도 그 한 걸음이 쌓여서 로스쿨 문 앞까지 데려다줄 거야.",
+        quoteEn: "A journey of a thousand miles begins with a single step.",
+        quoteKo: "천 리 길도 한 걸음부터 시작된다.",
+        author: "Laozi (노자)"
+      }
+    ];
+
+    const STORE_KEY = "toeic_990_feed_v2";
+    let state = loadState();
+    let currentTab = "all";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        customPosts: [],
+        likes: {},
+        bookmarks: {},
+        quizAnswers: {}
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    function getAllPosts() {
+      return [...state.customPosts, ...INITIAL_POSTS];
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleLike(id) {
+      state.likes[id] = !state.likes[id];
+      saveState();
+      render();
+    }
+
+    function toggleBookmark(id) {
+      state.bookmarks[id] = !state.bookmarks[id];
+      saveState();
+      render();
+    }
+
+    function answerQuiz(id, idx) {
+      if (state.quizAnswers[id] !== undefined) return;
+      state.quizAnswers[id] = idx;
+      saveState();
+      render();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab").forEach(el => {
+        el.classList.toggle("active", el.dataset.tab === tab);
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function render() {
+      const feed = document.getElementById("feed");
+      let posts = getAllPosts();
+
+      if (currentTab === "vocab") posts = posts.filter(p => p.type === "vocab");
+      else if (currentTab === "quiz") posts = posts.filter(p => p.type === "quiz");
+      else if (currentTab === "mental") posts = posts.filter(p => p.type === "mental");
+      else if (currentTab === "bookmark") posts = posts.filter(p => state.bookmarks[p.id]);
+
+      if (posts.length === 0) {
+        feed.innerHTML = `<div class="empty-state">아직 표시할 피드가 없어.<br/>북마크하거나 새 단어를 추가해 봐!</div>`;
+        return;
+      }
+
+      feed.innerHTML = posts.map(p => {
+        const liked = !!state.likes[p.id];
+        const bookmarked = !!state.bookmarks[p.id];
+        const likeCount = (p.likes || 0) + (liked ? 1 : 0);
+
+        if (p.type === "vocab") {
+          const safeWord = p.word.replace(/'/g, "\\'");
+          const safeEx = (p.exEn || "").replace(/'/g, "\\'");
+          return `
+            <article class="post">
+              <div class="avatar">${p.avatar || "📘"}</div>
+              <div class="post-body">
+                <div class="post-meta">
+                  <span class="author-name">${p.name}</span>
+                  <span class="author-handle">${p.handle}</span>
+                  <span class="post-time">· ${p.time}</span>
+                </div>
+                <div class="post-text">${p.tweet || ""}</div>
+                <div class="quote-card">
+                  <div class="quote-header">
+                    <div class="quote-bot"><span class="bot-badge">T</span> 토익990봇 @toeic_990_bot</div>
+                    <button class="audio-btn" onclick="speak('${safeWord}')">🔊 발음</button>
+                  </div>
+                  <div class="word-row">
+                    <span class="word-title">${p.word}</span>
+                    ${p.pos ? `<span class="word-pos">(${p.pos})</span>` : ""}
+                  </div>
+                  <div class="word-meaning">${p.meaning}</div>
+                  ${p.exEn ? `
+                    <div class="word-example">
+                      ${p.exEn}
+                      <button class="audio-btn" style="margin-left:6px;" onclick="speak('${safeEx}')">▶</button>
+                      ${p.exKo ? `<div class="word-example-ko">${p.exKo}</div>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+                <div class="actions">
+                  <button class="action-btn ${liked ? "liked" : ""}" onclick="toggleLike('${p.id}')">${liked ? "❤️" : "🤍"} ${likeCount || ""}</button>
+                  <button class="action-btn ${bookmarked ? "bookmarked" : ""}" onclick="toggleBookmark('${p.id}')">${bookmarked ? "🔖 저장됨" : "🔖 북마크"}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        if (p.type === "quiz") {
+          const picked = state.quizAnswers[p.id];
+          const revealed = picked !== undefined;
+          return `
+            <article class="post">
+              <div class="avatar">${p.avatar}</div>
+              <div class="post-body">
+                <div class="post-meta">
+                  <span class="author-name">${p.name}</span>
+                  <span class="author-handle">${p.handle}</span>
+                  <span class="post-time">· ${p.time}</span>
+                </div>
+                <span class="quiz-tag">PART 5 실전 4선지</span>
+                <div class="post-text">${p.question}</div>
+                <div class="quiz-options">
+                  ${p.options.map((opt, idx) => {
+                    let cls = "quiz-opt";
+                    if (revealed) {
+                      cls += " revealed";
+                      if (idx === p.answer) cls += " correct";
+                      else if (idx === picked) cls += " wrong";
+                    }
+                    const pct = revealed ? p.votes[idx] : 0;
+                    return `
+                      <button class="${cls}" ${revealed ? "disabled" : ""} onclick="answerQuiz('${p.id}', ${idx})">
+                        <span class="bar" style="width:${pct}%"></span>
+                        <span>${opt}</span>
+                        <span class="quiz-pct">${pct}%</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+                <div class="quiz-exp ${revealed ? "show" : ""}">
+                  <strong>${picked === p.answer ? "정답이야! 👏" : "아깝다, 해설 봐봐 👇"}</strong><br/>
+                  ${p.explanation}
+                </div>
+                <div class="actions">
+                  <button class="action-btn ${bookmarked ? "bookmarked" : ""}" onclick="toggleBookmark('${p.id}')">${bookmarked ? "🔖 저장됨" : "🔖 북마크"}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        if (p.type === "mental") {
+          return `
+            <article class="post">
+              <div class="avatar">${p.avatar}</div>
+              <div class="post-body">
+                <div class="post-meta">
+                  <span class="author-name">${p.name}</span>
+                  <span class="author-handle">${p.handle}</span>
+                  <span class="post-time">· ${p.time}</span>
+                </div>
+                <div class="post-text">${p.tweet}</div>
+                <div class="mental-card">
+                  <span class="mental-tag">🔥 LEET 수험생 멘탈 케어</span>
+                  <div class="mental-en">"${p.quoteEn}"</div>
+                  <div class="mental-ko">${p.quoteKo}</div>
+                  <div class="mental-author">— ${p.author}</div>
+                </div>
+                <div class="actions">
+                  <button class="action-btn ${liked ? "liked" : ""}" onclick="toggleLike('${p.id}')">${liked ? "❤️" : "🤍"} ${liked ? 1 : ""}</button>
+                  <button class="action-btn ${bookmarked ? "bookmarked" : ""}" onclick="toggleBookmark('${p.id}')">${bookmarked ? "🔖 저장됨" : "🔖 북마크"}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+        return "";
+      }).join("");
+    }
+
+    // Add Word Modal
+    function openAddModal() { document.getElementById("addModal").classList.add("open"); }
+    function closeAddModal() { document.getElementById("addModal").classList.remove("open"); }
+    function addWord() {
+      const word = document.getElementById("inWord").value.trim();
+      const meaning = document.getElementById("inMeaning").value.trim();
+      if (!word || !meaning) {
+        alert("영단어와 뜻은 꼭 입력해 줘!");
+        return;
+      }
+      const newPost = {
+        id: "c_" + Date.now(),
+        type: "vocab",
+        avatar: "✍️",
+        name: "나 (직접 추가)",
+        handle: "@my_vocab",
+        time: "방금",
+        tweet: document.getElementById("inTweet").value.trim() || `오늘 직접 추가한 단어 <span class='highlight-word'>${word}</span> 꼭 외운다!`,
+        word,
+        pos: document.getElementById("inPos").value.trim(),
+        meaning,
+        exEn: document.getElementById("inExEn").value.trim(),
+        exKo: document.getElementById("inExKo").value.trim(),
+        likes: 0
+      };
+      state.customPosts.unshift(newPost);
+      saveState();
+      closeAddModal();
+      ["inWord","inPos","inMeaning","inTweet","inExEn","inExKo"].forEach(id => document.getElementById(id).value = "");
+      switchTab("all");
+    }
+
+    // Backup Modal
+    function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
+    function closeBackupModal() { document.getElementById("backupModal").classList.remove("open"); }
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `toeic-990-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = JSON.parse(ev.target.result);
+          saveState();
+          render();
+          closeBackupModal();
+          alert("백업 데이터를 불러왔어!");
+        } catch (err) {
+          alert("올바른 JSON 파일이 아니야.");
+        }
+      };
+      reader.readAsText(file);
+    }
+    function resetAllData() {
+      if (!confirm("저장한 단어랑 기록을 다 초기화할까?")) return;
+      localStorage.removeItem(STORE_KEY);
+      state = { customPosts: [], likes: {}, bookmarks: {}, quizAnswers: {} };
+      render();
+      closeBackupModal();
+    }
+
+    render();
+  </script>
+</body>
+</html>
