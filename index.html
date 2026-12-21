@@ -781,30 +781,6 @@
       reviewIdx = (reviewIdx + 1) % reviewPool.length;
       render();
     }
-  
-```[cite: 9, 10, 11, 12, 13]
-
-붙여넣고 나서 또 **101~150번** 필요하면 바로 불러줘!
-
-      /* ▼▼▼ 다음 단어 묶음(51~100번)은 여기 아래에 추가! (위 마지막 줄 끝에 쉼표 붙이기) ▼▼▼ */
-    ];
-
-    // 단어 50개 뒤에 리트 멘탈 케어 명언 1개를 랜덤으로 뽑아서 붙임
-    // 단어 25개당 격언 1개씩 랜덤으로 섞어서 자동 배치
-    const shuffledQuotes = [...MENTAL_QUOTES].sort(() => Math.random() - 0.5);
-    const INITIAL_POSTS = [];
-    INITIAL_VOCAB.forEach((item, idx) => {
-      INITIAL_POSTS.push(item);
-      if ((idx + 1) % 25 === 0) {
-        const q = shuffledQuotes[Math.floor(idx / 25) % shuffledQuotes.length];
-        INITIAL_POSTS.push({
-          id: "m_auto_" + (idx + 1),
-          type: "mental",
-          time: "격언",
-          ...q
-        });
-      }
-    });
 
     const STORE_KEY = "toeic_990_feed_v3";
     let state = loadState();
