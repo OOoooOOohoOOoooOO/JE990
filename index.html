@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>토익 990 피드 (with 리트 멘탈 케어)</title>
+  <title> Mission: J.E.990 </title>
   <style>
     :root {
       --bg: #000000;
@@ -450,14 +450,14 @@
     <header class="header">
       <div class="header-top">
         <div class="header-title">
-          토익 990 피드 <span class="header-badge">LEET 멘탈</span>
+          토익 990 피드 <span class="header-badge">990</span>
         </div>
         <button class="icon-btn" onclick="openBackupModal()" title="백업 및 설정">⚙️</button>
       </div>
       <nav class="tabs">
         <div class="tab active" data-tab="all" onclick="switchTab('all')">전체 피드</div>
         <div class="tab" data-tab="vocab" onclick="switchTab('vocab')">단어</div>
-        <div class="tab" data-tab="mental" onclick="switchTab('mental')">멘탈</div>
+        <div class="tab" data-tab="mental" onclick="switchTab('mental')">격언</div>
         <div class="tab" data-tab="bookmark" onclick="switchTab('bookmark')">북마크</div>
       </nav>
     </header>
@@ -469,7 +469,7 @@
     <nav class="bottom-nav">
       <button class="nav-btn active" onclick="switchTab('all')" title="홈">🏠</button>
       <button class="nav-btn" onclick="switchTab('vocab')" title="단어">📘</button>
-      <button class="nav-btn" onclick="switchTab('mental')" title="멘탈">🔥</button>
+      <button class="nav-btn" onclick="switchTab('mental')" title="격">🔥</button>
       <button class="nav-btn" onclick="switchTab('bookmark')" title="북마크">🔖</button>
       <button class="nav-btn" onclick="openAddModal()" title="추가">➕</button>
     </nav>
@@ -621,16 +621,21 @@
     ];
 
     // 단어 50개 뒤에 리트 멘탈 케어 명언 1개를 랜덤으로 뽑아서 붙임
-    const randomMental = MENTAL_QUOTES[Math.floor(Math.random() * MENTAL_QUOTES.length)];
-    const INITIAL_POSTS = [
-      ...INITIAL_VOCAB,
-      {
-        id: "m_random",
-        type: "mental",
-        time: "방금",
-        ...randomMental
+    // 단어 25개당 격언 1개씩 랜덤으로 섞어서 자동 배치
+    const shuffledQuotes = [...MENTAL_QUOTES].sort(() => Math.random() - 0.5);
+    const INITIAL_POSTS = [];
+    INITIAL_VOCAB.forEach((item, idx) => {
+      INITIAL_POSTS.push(item);
+      if ((idx + 1) % 25 === 0) {
+        const q = shuffledQuotes[Math.floor(idx / 25) % shuffledQuotes.length];
+        INITIAL_POSTS.push({
+          id: "m_auto_" + (idx + 1),
+          type: "mental",
+          time: "격언",
+          ...q
+        });
       }
-    ];
+    });
 
     const STORE_KEY = "toeic_990_feed_v3";
     let state = loadState();
@@ -756,7 +761,7 @@
                 </div>
                 <div class="post-text">${p.tweet}</div>
                 <div class="mental-card">
-                  <span class="mental-tag">🔥 LEET 수험생 멘탈 케어</span>
+                 <span class="mental-tag">📜 오늘의 격언</span>
                   <div class="mental-en">"${p.quoteEn}"</div>
                   <div class="mental-ko">${p.quoteKo}</div>
                   <div class="mental-author">— ${p.author}</div>
