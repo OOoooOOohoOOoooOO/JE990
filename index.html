@@ -443,6 +443,20 @@
       color: var(--text-muted);
       font-size: 14px;
     }
+      .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px;
+    }
+    .review-label { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .review-meaning { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .review-hint { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+    .review-result { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 700; display: none; }
+    .review-result.ok { display: block; background: var(--green-soft); color: #fff; border: 1px solid var(--green); }
+    .review-result.no { display: block; background: var(--red-soft); color: #fff; border: 1px solid var(--red); }
+
   </style>
 </head>
 <body>
@@ -457,7 +471,7 @@
       <nav class="tabs">
         <div class="tab active" data-tab="all" onclick="switchTab('all')">전체 피드</div>
         <div class="tab" data-tab="vocab" onclick="switchTab('vocab')">단어</div>
-        <div class="tab" data-tab="mental" onclick="switchTab('mental')">격언</div>
+        <div class="tab" data-tab="review" onclick="switchTab('review')">복습</div>
         <div class="tab" data-tab="bookmark" onclick="switchTab('bookmark')">북마크</div>
       </nav>
     </header>
@@ -666,7 +680,109 @@
       { id: "v97", type: "vocab", avatar: "👷", name: "공사 현장", handle: "@build_kr", time: "1시간", tweet: "수리 맡긴 <span class='highlight-word'>contractor</span> 분이 시간 딱 맞춰 오셔서 다행.", word: "contractor", pos: "명", meaning: "계약자, 도급업자", exEn: "The contractor finished the project ahead of schedule.", exKo: "계약업자는 일정보다 빨리 프로젝트를 마쳤다.", likes: 94 },
       { id: "v98", type: "vocab", avatar: "📎", name: "관련성 체크", handle: "@rel_kr", time: "1시간", tweet: "시험에 안 나오는 지엽적인 건 빼고 <span class='highlight-word'>relevant</span> 한 거만 보자.", word: "relevant", pos: "형", meaning: "관련 있는, 적절한", exEn: "Please attach all relevant documents.", exKo: "관련된 모든 서류를 첨부해 주세요.", likes: 171 },
       { id: "v99", type: "vocab", avatar: "🗓️", name: "주간 리포트", handle: "@weekly_kr", time: "1시간", tweet: "매주 일요일 저녁엔 <span class='highlight-word'>weekly</span> 계획 다시 점검하는 시간.", word: "weekly", pos: "형/부", meaning: "매주 열리는 / 매주", exEn: "We hold a weekly review every Monday.", exKo: "우리는 매주 월요일 주간 점검 회의를 한다.", likes: 117 },
-      { id: "v100", type: "vocab", avatar: "🧐", name: "행간 읽기", handle: "@read_deep", time: "1시간", tweet: "말 그대로 해석하지 말고 그 안에 숨은 뜻이 뭘 <span class='highlight-word'>imply</span> 하는지 보기.", word: "imply", pos: "동", meaning: "암시하다", exEn: "The report implies that sales will rise next year.", exKo: "그 보고서는 내년에 매출이 오를 것임을 암시한다.", likes: 213 }
+      { id: "v100", type: "vocab", avatar: "🧐", name: "행간 읽기", handle: "@read_deep", time: "1시간", tweet: "말 그대로 해석하지 말고 그 안에 숨은 뜻이 뭘 <span class='highlight-word'>imply</span> 하는지 보기.", word: "imply", pos: "동", meaning: "암시하다", exEn: "The report implies that sales will rise next year.", exKo: "그 보고서는 내년에 매출이 오를 것임을 암시한다.", likes: 213 },
+          { id: "v101", type: "vocab", avatar: "🕵️", name: "진실 추적", handle: "@reveal_kr", time: "2시간", tweet: "결국 숨겨놨던 진실이 하나둘 <span class='highlight-word'>reveal</span> 되기 시작함.", word: "reveal", pos: "동", meaning: "드러내다, 폭로하다, 보여주다", exEn: "The report revealed several unexpected trends.", exKo: "보고서는 몇 가지 예상치 못한 추세를 드러냈다.", likes: 134 },
+      { id: "v102", type: "vocab", avatar: "🔩", name: "조립 장인", handle: "@diy_kr", time: "2시간", tweet: "가구 샀는데 <span class='highlight-word'>assembly</span> 설명서 보고 한참 멍때림.", word: "assembly", pos: "명", meaning: "조립 / 집회, 회의", exEn: "All parts required for assembly are included.", exKo: "조립에 필요한 모든 부품이 포함되어 있다.", likes: 98 },
+      { id: "v103", type: "vocab", avatar: "📋", name: "매뉴얼 봇", handle: "@step_by_step", time: "2시간", tweet: "복잡해 보여도 정해진 <span class='highlight-word'>procedure</span> 대로만 하면 실수 안 함.", word: "procedure", pos: "명", meaning: "절차, 과정 / 수술", exEn: "Please follow the standard safety procedure.", exKo: "표준 안전 절차를 따라주세요.", likes: 121 },
+      { id: "v104", type: "vocab", avatar: "⏰", name: "마감 요정", handle: "@overdue_kr", time: "2시간", tweet: "도서관 반납일 하루 지나서 <span class='highlight-word'>overdue</span> 알림 떴다… 얼른 가야지.", word: "overdue", pos: "형", meaning: "기한이 지난, 연체된", exEn: "Your library books are now overdue.", exKo: "도서관 책 반납 기한이 지났다.", likes: 147 },
+      { id: "v105", type: "vocab", avatar: "🛍️", name: "재고 체크", handle: "@merch_kr", time: "2시간", tweet: "이번 팝업스토어 <span class='highlight-word'>merchandise</span> 퀄리티 미쳤더라.", word: "merchandise", pos: "명/동", meaning: "상품, 물품 / 판매하다", exEn: "All merchandise is discounted by twenty percent.", exKo: "모든 상품이 20% 할인 중이다.", likes: 162 },
+      { id: "v106", type: "vocab", avatar: "🏛️", name: "규정 안내", handle: "@auth_kr", time: "2시간", tweet: "승인 <span class='highlight-word'>authority</span> 없는 사람이 결정하면 나중에 꼭 탈 남.", word: "authority", pos: "명", meaning: "권한 / 당국", exEn: "Local authorities approved the construction plan.", exKo: "지방 당국이 공사 계획을 승인했다.", likes: 109 },
+      { id: "v107", type: "vocab", avatar: "💹", name: "매크로 체커", handle: "@fiscal_kr", time: "2시간", tweet: "연말 <span class='highlight-word'>fiscal</span> 정책 발표 앞두고 시장 눈치보기 장세.", word: "fiscal", pos: "형", meaning: "재정의, 회계의", exEn: "The new fiscal year begins in January.", exKo: "새 회계연도는 1월에 시작된다.", likes: 183 },
+      { id: "v108", type: "vocab", avatar: "🎯", name: "타이밍 장인", handle: "@timely_kr", time: "2시간", tweet: "딱 필요할 때 들어온 <span class='highlight-word'>timely</span> 한 피드백 덕분에 살았다.", word: "timely", pos: "형", meaning: "시기적절한", exEn: "Thank you for your timely response.", exKo: "시기적절한 답변 감사합니다.", likes: 140 },
+      { id: "v109", type: "vocab", avatar: "🧳", name: "직구 러버", handle: "@duty_free", time: "2시간", tweet: "해외직구할 때 관세 <span class='highlight-word'>duty</span> 계산 안 했다가 피눈물 흘림.", word: "duty", pos: "명", meaning: "책임, 의무 / 관세, 세금", exEn: "Import duties may apply to overseas orders.", exKo: "해외 주문에는 수입 관세가 부과될 수 있다.", likes: 155 },
+      { id: "v110", type: "vocab", avatar: "⚖️", name: "세법 공부 중", handle: "@impose_kr", time: "2시간", tweet: "예상 못한 규제를 갑자기 <span class='highlight-word'>impose</span> 하면 기업들도 당황하지.", word: "impose", pos: "동", meaning: "(세금·규제 등을) 부과하다 / 강요하다", exEn: "The government plans to impose new tariffs.", exKo: "정부는 새 관세를 부과할 계획이다.", likes: 129 },
+      { id: "v111", type: "vocab", avatar: "🤝", name: "빅딜 체크", handle: "@merger_kr", time: "2시간", tweet: "두 대기업 <span class='highlight-word'>merger</span> 소식 뜨자마자 주가 출렁이는 거 봐.", word: "merger", pos: "명", meaning: "합병, 융합", exEn: "The merger will create the largest bank in the region.", exKo: "이번 합병은 지역 최대 은행을 탄생시킬 것이다.", likes: 194 },
+      { id: "v112", type: "vocab", avatar: "🎬", name: "시연 영상", handle: "@demo_kr", time: "2시간", tweet: "말로 설명하는 것보다 직접 <span class='highlight-word'>demonstration</span> 보여주는 게 백 배 빠름.", word: "demonstration", pos: "명", meaning: "증명, 시연 / 시위", exEn: "The chef gave a live cooking demonstration.", exKo: "셰프가 라이브 요리 시연을 선보였다.", likes: 112 },
+      { id: "v113", type: "vocab", avatar: "📊", name: "차트 관찰자", handle: "@fluct_kr", time: "2시간", tweet: "장 초반엔 원래 위아래로 크게 <span class='highlight-word'>fluctuate</span> 하니까 흔들리지 마.", word: "fluctuate", pos: "동", meaning: "변동하다", exEn: "Energy prices tend to fluctuate seasonally.", exKo: "에너지 가격은 계절에 따라 변동하는 경향이 있다.", likes: 176 },
+      { id: "v114", type: "vocab", avatar: "📌", name: "지정석 러버", handle: "@designate_kr", time: "2시간", tweet: "오늘부터 여기 내 <span class='highlight-word'>designate</span> 공부 자리로 임명함.", word: "designate", pos: "동/형", meaning: "지정하다, 임명하다 / 지정된", exEn: "Please park only in designated areas.", exKo: "지정된 구역에만 주차해 주세요.", likes: 105 },
+      { id: "v115", type: "vocab", avatar: "❤️", name: "열정 수험생", handle: "@devoted_kr", time: "2시간", tweet: "하나에 푹 빠져서 <span class='highlight-word'>devoted</span> 하게 파고드는 태도가 제일 멋있음.", word: "devoted", pos: "형", meaning: "헌신적인, 열정적인 / 사랑하는", exEn: "She is deeply devoted to her research.", exKo: "그녀는 연구에 깊이 헌신하고 있다.", likes: 148 },
+      { id: "v116", type: "vocab", avatar: "📈", name: "투자 일기", handle: "@stock_kr", time: "2시간", tweet: "원하는 <span class='highlight-word'>stock</span> 분할 매수 끝내고 이제 느긋하게 기다리는 중.", word: "stock", pos: "명", meaning: "재고 / 주식", exEn: "The item is currently out of stock.", exKo: "해당 상품은 현재 품절이다.", likes: 211 },
+      { id: "v117", type: "vocab", avatar: "⚡", name: "칼답 요정", handle: "@prompt_kr", time: "2시간", tweet: "문의 넣자마자 <span class='highlight-word'>promptly</span> 답변해 주셔서 감동받음.", word: "promptly", pos: "부", meaning: "지체 없이, 즉시 / 정확히", exEn: "The meeting will begin promptly at nine.", exKo: "회의는 9시 정각에 시작될 것이다.", likes: 118 },
+      { id: "v118", type: "vocab", avatar: "🌍", name: "스케일 업", handle: "@expand_kr", time: "2시간", tweet: "아는 단어가 늘어나니까 읽을 수 있는 글이 쫙 <span class='highlight-word'>expand</span> 됨.", word: "expand", pos: "동", meaning: "확장하다, 팽창하다", exEn: "The firm plans to expand into overseas markets.", exKo: "그 회사는 해외 시장으로 확장할 계획이다.", likes: 132 },
+      { id: "v119", type: "vocab", avatar: "🎨", name: "취향 백화점", handle: "@variety_kr", time: "2시간", tweet: "한 가지 공부법만 쓰면 질리니까 <span class='highlight-word'>variety</span> 있게 섞어 써.", word: "variety", pos: "명", meaning: "다양성, 여러 가지 종류 / 품종", exEn: "The store offers a wide variety of teas.", exKo: "그 가게는 다양한 종류의 차를 제공한다.", likes: 124 },
+      { id: "v120", type: "vocab", avatar: "🚀", name: "즉시 실행", handle: "@now_kr", time: "2시간", tweet: "미룰 이유 없으면 생각났을 때 <span class='highlight-word'>immediately</span> 해버리기.", word: "immediately", pos: "부", meaning: "즉시, 곧", exEn: "Please contact support immediately.", exKo: "즉시 고객센터에 연락해 주세요.", likes: 141 },
+      { id: "v121", type: "vocab", avatar: "🔋", name: "용량 체크", handle: "@cap_kr", time: "2시간", tweet: "오늘 내 뇌 <span class='highlight-word'>capacity</span> 다 찼음. 이제 자러 가야겠다.", word: "capacity", pos: "명", meaning: "수용 능력, 용량 / 역할, 지위", exEn: "The auditorium has a seating capacity of 500.", exKo: "그 강당의 좌석 수용 인원은 500명이다.", likes: 165 },
+      { id: "v122", type: "vocab", avatar: "🔬", name: "실행 모드", handle: "@conduct_kr", time: "2시간", tweet: "감으로 찍지 말고 팩트 체크 제대로 <span class='highlight-word'>conduct</span> 하기.", word: "conduct", pos: "동", meaning: "수행하다, 지휘하다", exEn: "They will conduct a customer survey next week.", exKo: "그들은 다음 주에 고객 설문조사를 실시할 것이다.", likes: 113 },
+      { id: "v123", type: "vocab", avatar: "💳", name: "거래 완료", handle: "@tx_kr", time: "2시간", tweet: "결제 <span class='highlight-word'>transaction</span> 승인 떨어지자마자 마음의 평화 옴.", word: "transaction", pos: "명", meaning: "거래, 처리", exEn: "Keep a record of every financial transaction.", exKo: "모든 금융 거래의 기록을 보관하세요.", likes: 102 },
+      { id: "v124", type: "vocab", avatar: "👥", name: "인사팀 봇", handle: "@hr_bot", time: "2시간", tweet: "필수 <span class='highlight-word'>personnel</span> 외에는 오늘 다 재택근무 전환!", word: "personnel", pos: "명", meaning: "직원, 인원 / 인사부서", exEn: "Authorized personnel only beyond this door.", exKo: "이 문 너머는 관계자 외 출입 금지다.", likes: 137 },
+      { id: "v125", type: "vocab", avatar: "📅", name: "기한 엄수", handle: "@due_kr", time: "2시간", tweet: "과제 제출 <span class='highlight-word'>due</span> 날짜 하루 전이 제일 집중 잘됨ㅋㅋ", word: "due", pos: "형", meaning: "기한이 된 / 적절한, 맞는", exEn: "The final report is due this Friday.", exKo: "최종 보고서는 이번 주 금요일까지 제출이다.", likes: 189 },
+      { id: "v126", type: "vocab", avatar: "🤗", name: "안심 봇", handle: "@assure_kr", time: "2시간", tweet: "잘하고 있으니까 걱정 말라고 스스로한테 <span class='highlight-word'>assure</span> 해주기.", word: "assure", pos: "동", meaning: "안심시키다, 보증하다, 확언하다", exEn: "I assure you that the issue will be fixed soon.", exKo: "문제가 곧 해결될 것이라고 확언합니다.", likes: 151 },
+      { id: "v127", type: "vocab", avatar: "🛡️", name: "책임감 갑", handle: "@resp_kr", time: "2시간", tweet: "내 하루 루틴 챙기는 건 온전히 내 <span class='highlight-word'>responsibility</span> 지.", word: "responsibility", pos: "명", meaning: "책임, 의무 / 담당, 역할", exEn: "She took full responsibility for the project.", exKo: "그녀는 프로젝트에 대한 전적인 책임을 졌다.", likes: 144 },
+      { id: "v128", type: "vocab", avatar: "📈", name: "성장 기록", handle: "@prog_kr", time: "2시간", tweet: "어제보다 1%라도 <span class='highlight-word'>progress</span> 했으면 그걸로 충분히 성공.", word: "progress", pos: "명/동", meaning: "발전, 진전 / 진보하다, 나아가다", exEn: "We are making steady progress toward our goal.", exKo: "우리는 목표를 향해 꾸준히 나아가고 있다.", likes: 208 },
+      { id: "v129", type: "vocab", avatar: "📦", name: "비축 완료", handle: "@supply_kr", time: "2시간", tweet: "겨울이라 따뜻한 차 <span class='highlight-word'>supply</span> 넉넉하게 채워둠.", word: "supply", pos: "명/동", meaning: "공급, 비축품 / 제공하다, 공급하다", exEn: "The office ordered a fresh supply of paper.", exKo: "사무실은 종이를 새로 주문해 비축했다.", likes: 117 },
+      { id: "v130", type: "vocab", avatar: "🎉", name: "발표 데이", handle: "@release_kr", time: "2시간", tweet: "기다리던 앨범 드디어 오늘 <span class='highlight-word'>release</span> 된다!", word: "release", pos: "동", meaning: "발표하다, 공개하다 / 석방하다", exEn: "The company will release quarterly results soon.", exKo: "그 회사는 곧 분기 실적을 발표할 것이다.", likes: 159 },
+      { id: "v131", type: "vocab", avatar: "🧾", name: "영수증 챙겨", handle: "@receipt_kr", time: "2시간", tweet: "나중에 환불할 수도 있으니까 <span class='highlight-word'>receipt</span> 절대 버리지 마.", word: "receipt", pos: "명", meaning: "수령, 영수증", exEn: "Please keep your receipt for proof of purchase.", exKo: "구매 증빙을 위해 영수증을 보관해 주세요.", likes: 126 },
+      { id: "v132", type: "vocab", avatar: "🙅", name: "단호박", handle: "@refuse_kr", time: "2시간", tweet: "내 공부 시간 뺏는 약속은 쿨하게 <span class='highlight-word'>refuse</span> 하기.", word: "refuse", pos: "동/명", meaning: "거절하다 / 폐기물, 쓰레기", exEn: "He refused to accept the unfair terms.", exKo: "그는 불공정한 조건을 받아들이길 거절했다.", likes: 164 },
+      { id: "v133", type: "vocab", avatar: "💰", name: "번영 기원", handle: "@prosper_kr", time: "2시간", tweet: "준비하는 모든 사람들 다 잘되고 <span class='highlight-word'>prosperous</span> 하길!", word: "prosperous", pos: "형", meaning: "번영하는", exEn: "The city grew into a prosperous trading hub.", exKo: "그 도시는 번영하는 무역 중심지로 성장했다.", likes: 142 },
+      { id: "v134", type: "vocab", avatar: "🪑", name: "잠깐 휴식", handle: "@lean_back", time: "2시간", tweet: "허리 뻐근해서 의자 등받이에 잠깐 <span class='highlight-word'>lean</span> 하고 쉬는 중.", word: "lean", pos: "동", meaning: "기대다, 기울이다", exEn: "Do not lean against the glass door.", exKo: "유리문에 기대지 마세요.", likes: 89 },
+      { id: "v135", type: "vocab", avatar: "🚶", name: "산책 러버", handle: "@walk_kr", time: "2시간", tweet: "횡단보도 앞에서는 무조건 <span class='highlight-word'>pedestrian</span> 이 우선이지.", word: "pedestrian", pos: "명/형", meaning: "보행자 / 평범한, 재미없는", exEn: "Drivers must yield to pedestrians at crosswalks.", exKo: "운전자는 횡단보도에서 보행자에게 양보해야 한다.", likes: 115 },
+      { id: "v136", type: "vocab", avatar: "🏠", name: "임대차 체크", handle: "@tenant_kr", time: "2시간", tweet: "계약 갱신 시즌이라 <span class='highlight-word'>tenant</span> 권리 꼼꼼히 찾아보는 중.", word: "tenant", pos: "명", meaning: "임차인, 세입자", exEn: "Tenants must notify the landlord before moving out.", exKo: "세입자는 이사 전에 집주인에게 알려야 한다.", likes: 121 },
+      { id: "v137", type: "vocab", avatar: "🔍", name: "오류 헌터", handle: "@flaw_check", time: "2시간", tweet: "완벽해 보이는 계획도 뜯어보면 작은 <span class='highlight-word'>flaw</span> 하나씩은 보임.", word: "flaw", pos: "명/동", meaning: "결함, 흠 / 결함을 만들다", exEn: "Reviewers spotted a major flaw in the design.", exKo: "검토자들이 설계에서 중대한 결함을 발견했다.", likes: 133 },
+      { id: "v138", type: "vocab", avatar: "✅", name: "확실한 보증", handle: "@guar_kr", time: "2시간", tweet: "결과를 <span class='highlight-word'>guarantee</span> 할 순 없어도 오늘 최선을 다할 순 있지.", word: "guarantee", pos: "명/동", meaning: "보증, 보장 / 보장하다, 확실히 하다", exEn: "The product comes with a two-year guarantee.", exKo: "이 제품은 2년 보증이 제공된다.", likes: 171 },
+      { id: "v139", type: "vocab", avatar: "🏦", name: "금리 체크", handle: "@loan_kr", time: "2시간", tweet: "금리 오르니까 <span class='highlight-word'>loan</span> 이자 부담 체감 확 되네.", word: "loan", pos: "명/동", meaning: "대출, 차용금 / 빌려주다", exEn: "She applied for a small business loan.", exKo: "그녀는 소상공인 대출을 신청했다.", likes: 146 },
+      { id: "v140", type: "vocab", avatar: "🙋", name: "인정할 건 인정", handle: "@admit_kr", time: "2시간", tweet: "내 실수를 깔끔하게 <span class='highlight-word'>admit</span> 하는 게 제일 빠른 해결책임.", word: "admit", pos: "동", meaning: "인정하다 / 입장을 허용하다", exEn: "He admitted that the estimate was too low.", exKo: "그는 견적이 너무 낮았다는 것을 인정했다.", likes: 158 },
+      { id: "v141", type: "vocab", avatar: "💸", name: "가계부 작성", handle: "@exp_kr", time: "2시간", tweet: "이번 달 고정 <span class='highlight-word'>expense</span> 줄였더니 투자 시드 조금 더 늘었다.", word: "expense", pos: "명", meaning: "비용, 지출", exEn: "Travel expenses will be reimbursed by the firm.", exKo: "여행 경비는 회사에서 환급될 것이다.", likes: 162 },
+      { id: "v142", type: "vocab", avatar: "📝", name: "상세 설명", handle: "@desc_kr", time: "2시간", tweet: "후기 남길 때 <span class='highlight-word'>description</span> 자세하게 써주는 사람 천사.", word: "description", pos: "명", meaning: "묘사, 설명", exEn: "Please read the job description carefully.", exKo: "직무 설명서를 주의 깊게 읽어주세요.", likes: 108 },
+      { id: "v143", type: "vocab", avatar: "📄", name: "명세서 확인", handle: "@stmt_kr", time: "2시간", tweet: "매달 카드 <span class='highlight-word'>statement</span> 열어보는 순간이 제일 떨림.", word: "statement", pos: "명", meaning: "진술, 발표 / 명세서, 서류", exEn: "Your monthly bank statement is ready online.", exKo: "월간 은행 명세서가 온라인에 준비되었다.", likes: 139 },
+      { id: "v144", type: "vocab", avatar: "⚖️", name: "규제 체크", handle: "@reg_kr", time: "2시간", tweet: "새 <span class='highlight-word'>regulation</span> 바뀐 거 미리 체크해야 벌금 안 냄.", word: "regulation", pos: "명", meaning: "규제, 규정", exEn: "All factories must comply with safety regulations.", exKo: "모든 공장은 안전 규정을 준수해야 한다.", likes: 127 },
+      { id: "v145", type: "vocab", avatar: "📚", name: "자료 정리", handle: "@mat_kr", time: "2시간", tweet: "시험 전날엔 새 책 보지 말고 보던 <span class='highlight-word'>material</span> 만 회독하기.", word: "material", pos: "명", meaning: "재료, 물질 / 자료, 정보", exEn: "Study materials will be uploaded tonight.", exKo: "학습 자료는 오늘 밤 업로드될 것이다.", likes: 174 },
+      { id: "v146", type: "vocab", avatar: "📜", name: "방침 안내", handle: "@policy_kr", time: "2시간", tweet: "환불 <span class='highlight-word'>policy</span> 바뀌었는지 결제 전에 꼭 확인!", word: "policy", pos: "명", meaning: "정책, 방침 / 보험 증권", exEn: "The company updated its privacy policy.", exKo: "회사는 개인정보 처리방침을 업데이트했다.", likes: 119 },
+      { id: "v147", type: "vocab", avatar: "🤔", name: "지레짐작 금지", handle: "@assume_kr", time: "2시간", tweet: "확인도 안 하고 무조건 그렇다고 <span class='highlight-word'>assume</span> 하면 곤란해.", word: "assume", pos: "동", meaning: "가정하다 / 맡다", exEn: "Never assume the deadline will be extended.", exKo: "마감일이 연장될 거라고 절대 가정하지 마라.", likes: 145 },
+      { id: "v148", type: "vocab", avatar: "🔥", name: "핵심 타이밍", handle: "@crit_kr", time: "2시간", tweet: "지금부터 시험 전까지 3개월이 진짜 <span class='highlight-word'>critical</span> 한 구간임.", word: "critical", pos: "형", meaning: "중요한, 중대한 / 위기의", exEn: "Accurate data is critical for making decisions.", exKo: "정확한 데이터는 의사결정에 매우 중요하다.", likes: 196 },
+      { id: "v149", type: "vocab", avatar: "🌿", name: "긴장 풀기", handle: "@allev_kr", time: "2시간", tweet: "하루 한 시간 걷기가 스트레스 <span class='highlight-word'>alleviate</span> 하는 데 최고야.", word: "alleviate", pos: "동", meaning: "완화하다, 덜어주다", exEn: "A short walk can help alleviate mental fatigue.", exKo: "짧은 산책은 정신적 피로를 완화하는 데 도움이 된다.", likes: 181 },
+      { id: "v150", type: "vocab", avatar: "📨", name: "요청 봇", handle: "@solicit_kr", time: "2시간", tweet: "피드백 있으면 언제든 <span class='highlight-word'>solicit</span> 받는 중.", word: "solicit", pos: "동", meaning: "요청하다, 간청하다 / 청구하다", exEn: "The agency aims to solicit feedback from clients.", exKo: "그 기관은 고객들로부터 피드백을 요청하고자 한다.", likes: 112 }
+```[cite: 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+
+### 4) `INITIAL_POSTS` 만드는 부분 & `render()`를 아래 코드로 교체 (켤 때마다 랜덤 셔플 + 복습 주관식 퀴즈!)
+```javascript
+    // 켤 때마다 단어 순서 랜덤 셔플 + 25개당 랜덤 격언 1개 자동 배치
+    const shuffledVocab = [...INITIAL_VOCAB].sort(() => Math.random() - 0.5);
+    const shuffledQuotes = [...MENTAL_QUOTES].sort(() => Math.random() - 0.5);
+    const INITIAL_POSTS = [];
+    shuffledVocab.forEach((item, idx) => {
+      INITIAL_POSTS.push(item);
+      if ((idx + 1) % 25 === 0) {
+        const q = shuffledQuotes[Math.floor(idx / 25) % shuffledQuotes.length];
+        INITIAL_POSTS.push({
+          id: "m_auto_" + (idx + 1),
+          type: "mental",
+          time: "격언",
+          ...q
+        });
+      }
+    });
+
+    let reviewPool = [];
+    let reviewIdx = 0;
+
+    function initReview() {
+      const allVocab = getAllPosts().filter(p => p.type === "vocab" && state.bookmarks[p.id]);
+      reviewPool = [...allVocab].sort(() => Math.random() - 0.5);
+      reviewIdx = 0;
+    }
+
+    function checkReviewAnswer() {
+      const input = document.getElementById("reviewInput");
+      const res = document.getElementById("reviewResult");
+      if (!input || !res) return;
+      const item = reviewPool[reviewIdx];
+      const userAns = input.value.trim().toLowerCase();
+      const target = item.word.trim().toLowerCase();
+      if (!userAns) return;
+      if (userAns === target) {
+        res.className = "review-result ok";
+        res.innerHTML = `정답이야! 👏 <strong>${item.word}</strong>`;
+      } else {
+        res.className = "review-result no";
+        res.innerHTML = `아깝다! 정답은 <strong>${item.word}</strong>`;
+      }
+    }
+
+    function nextReview() {
+      reviewIdx = (reviewIdx + 1) % reviewPool.length;
+      render();
+    }
+  
 ```[cite: 9, 10, 11, 12, 13]
 
 붙여넣고 나서 또 **101~150번** 필요하면 바로 불러줘!
@@ -741,6 +857,7 @@
       document.querySelectorAll(".tab").forEach(el => {
         el.classList.toggle("active", el.dataset.tab === tab);
       });
+      if (tab === "review") initReview();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -750,6 +867,26 @@
       let posts = getAllPosts();
 
       if (currentTab === "vocab") posts = posts.filter(p => p.type === "vocab");
+            if (currentTab === "review") {
+        if (reviewPool.length === 0) {
+          feed.innerHTML = `<div class="empty-state">북마크한 단어가 아직 없어!<br/>단어 카드에서 🔖 북마크 누르면 여기서 주관식 퀴즈로 복습할 수 있어.</div>`;
+          return;
+        }
+        const item = reviewPool[reviewIdx];
+        feed.innerHTML = `
+          <div class="review-card">
+            <div class="review-label">북마크 복습 주관식 (${reviewIdx + 1} / ${reviewPool.length})</div>
+            <div class="review-meaning">${item.meaning}</div>
+            <div class="review-hint">품사: ${item.pos || "단어"} · 첫 글자: <strong>${item.word[0]}</strong> (${item.word.length}글자)</div>
+            <input class="form-input" id="reviewInput" placeholder="영단어를 입력하고 확인!" onkeydown="if(event.key==='Enter') checkReviewAnswer()" />
+            <button class="btn-primary" style="margin-top:10px;" onclick="checkReviewAnswer()">정답 확인</button>
+            <div id="reviewResult" class="review-result"></div>
+            <button class="btn-secondary" onclick="nextReview()">다음 문제 →</button>
+          </div>
+        `;
+        return;
+      }
+
       else if (currentTab === "mental") posts = MENTAL_QUOTES.map((q, i) => ({ id: "m_tab_" + i, type: "mental", time: "명언", ...q }));
       else if (currentTab === "bookmark") posts = posts.filter(p => state.bookmarks[p.id]);
 
