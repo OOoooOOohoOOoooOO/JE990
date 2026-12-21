@@ -721,7 +721,7 @@
       { id: "v138", type: "vocab", avatar: "✅", name: "확실한 보증", handle: "@guar_kr", time: "2시간", tweet: "결과를 <span class='highlight-word'>guarantee</span> 할 순 없어도 오늘 최선을 다할 순 있지.", word: "guarantee", pos: "명/동", meaning: "보증, 보장 / 보장하다, 확실히 하다", exEn: "The product comes with a two-year guarantee.", exKo: "이 제품은 2년 보증이 제공된다.", likes: 171 },
       { id: "v139", type: "vocab", avatar: "🏦", name: "금리 체크", handle: "@loan_kr", time: "2시간", tweet: "금리 오르니까 <span class='highlight-word'>loan</span> 이자 부담 체감 확 되네.", word: "loan", pos: "명/동", meaning: "대출, 차용금 / 빌려주다", exEn: "She applied for a small business loan.", exKo: "그녀는 소상공인 대출을 신청했다.", likes: 146 },
       { id: "v140", type: "vocab", avatar: "🙋", name: "인정할 건 인정", handle: "@admit_kr", time: "2시간", tweet: "내 실수를 깔끔하게 <span class='highlight-word'>admit</span> 하는 게 제일 빠른 해결책임.", word: "admit", pos: "동", meaning: "인정하다 / 입장을 허용하다", exEn: "He admitted that the estimate was too low.", exKo: "그는 견적이 너무 낮았다는 것을 인정했다.", likes: 158 },
-      { id: "v141", type: "vocab", avatar: "💸", name: "가계부 작성", handle: "@exp_kr", time: "2시간", tweet: "이번 달 고정 <span class='highlight-word'>expense</span> 줄였더니 투자 시드 조금 더 늘었다.", word: "expense", pos: "명", meaning: "비용, 지출", exEn: "Travel expenses will be reimbursed by the firm.", exKo: "여행 경비는 회사에서 환급될 것이다.", likes: 162 },
+         { id: "v141", type: "vocab", avatar: "💸", name: "가계부 작성", handle: "@exp_kr", time: "2시간", tweet: "이번 달 고정 <span class='highlight-word'>expense</span> 줄였더니 투자 시드 조금 더 늘었다.", word: "expense", pos: "명", meaning: "비용, 지출", exEn: "Travel expenses will be reimbursed by the firm.", exKo: "여행 경비는 회사에서 환급될 것이다.", likes: 162 },
       { id: "v142", type: "vocab", avatar: "📝", name: "상세 설명", handle: "@desc_kr", time: "2시간", tweet: "후기 남길 때 <span class='highlight-word'>description</span> 자세하게 써주는 사람 천사.", word: "description", pos: "명", meaning: "묘사, 설명", exEn: "Please read the job description carefully.", exKo: "직무 설명서를 주의 깊게 읽어주세요.", likes: 108 },
       { id: "v143", type: "vocab", avatar: "📄", name: "명세서 확인", handle: "@stmt_kr", time: "2시간", tweet: "매달 카드 <span class='highlight-word'>statement</span> 열어보는 순간이 제일 떨림.", word: "statement", pos: "명", meaning: "진술, 발표 / 명세서, 서류", exEn: "Your monthly bank statement is ready online.", exKo: "월간 은행 명세서가 온라인에 준비되었다.", likes: 139 },
       { id: "v144", type: "vocab", avatar: "⚖️", name: "규제 체크", handle: "@reg_kr", time: "2시간", tweet: "새 <span class='highlight-word'>regulation</span> 바뀐 거 미리 체크해야 벌금 안 냄.", word: "regulation", pos: "명", meaning: "규제, 규정", exEn: "All factories must comply with safety regulations.", exKo: "모든 공장은 안전 규정을 준수해야 한다.", likes: 127 },
@@ -731,10 +731,8 @@
       { id: "v148", type: "vocab", avatar: "🔥", name: "핵심 타이밍", handle: "@crit_kr", time: "2시간", tweet: "지금부터 시험 전까지 3개월이 진짜 <span class='highlight-word'>critical</span> 한 구간임.", word: "critical", pos: "형", meaning: "중요한, 중대한 / 위기의", exEn: "Accurate data is critical for making decisions.", exKo: "정확한 데이터는 의사결정에 매우 중요하다.", likes: 196 },
       { id: "v149", type: "vocab", avatar: "🌿", name: "긴장 풀기", handle: "@allev_kr", time: "2시간", tweet: "하루 한 시간 걷기가 스트레스 <span class='highlight-word'>alleviate</span> 하는 데 최고야.", word: "alleviate", pos: "동", meaning: "완화하다, 덜어주다", exEn: "A short walk can help alleviate mental fatigue.", exKo: "짧은 산책은 정신적 피로를 완화하는 데 도움이 된다.", likes: 181 },
       { id: "v150", type: "vocab", avatar: "📨", name: "요청 봇", handle: "@solicit_kr", time: "2시간", tweet: "피드백 있으면 언제든 <span class='highlight-word'>solicit</span> 받는 중.", word: "solicit", pos: "동", meaning: "요청하다, 간청하다 / 청구하다", exEn: "The agency aims to solicit feedback from clients.", exKo: "그 기관은 고객들로부터 피드백을 요청하고자 한다.", likes: 112 }
-```[cite: 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    ];
 
-### 4) `INITIAL_POSTS` 만드는 부분 & `render()`를 아래 코드로 교체 (켤 때마다 랜덤 셔플 + 복습 주관식 퀴즈!)
-```javascript
     // 켤 때마다 단어 순서 랜덤 셔플 + 25개당 랜덤 격언 1개 자동 배치
     const shuffledVocab = [...INITIAL_VOCAB].sort(() => Math.random() - 0.5);
     const shuffledQuotes = [...MENTAL_QUOTES].sort(() => Math.random() - 0.5);
@@ -751,6 +749,7 @@
         });
       }
     });
+
 
     let reviewPool = [];
     let reviewIdx = 0;
